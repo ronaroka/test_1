@@ -1,11 +1,7 @@
-
-
 import os
 from pymongo import MongoClient
-#from pymongo.server_api import ServerApi
+from pymongo.server_api import ServerApi
 from dotenv import load_dotenv
-
-mongo_uri = "mongodb+srv://ronarokafreelance_db_user:s1pGU9TFkzC6r3ib@clusteri2.jaunz5r.mongodb.net/?appName=Clusteri2"
 
 load_dotenv()
 uri=os.getenv('mongo_uri')
