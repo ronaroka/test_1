@@ -1,17 +1,14 @@
-import os
-from pymongo import MongoClient
-from pymongo.server_api import ServerApi
-from dotenv import load_dotenv
 
-load_dotenv()
-uri=os.getenv('mongo_uri')
+import streamlit as st
+from pymongo import MongoClient
+
+st.title("Sample MongoDB")
+
+uri=st.secrets["MONGO_URI_ST"]
 
 # Create a new client and connect to the server
-client = MongoClient(uri, server_api=ServerApi('1'))
+client = MongoClient(uri)
 
-# Send a ping to confirm a successful connection
-try:
-    client.admin.command('ping')
-    print("Pinged your deployment. You successfully connected to MongoDB!")
-except Exception as e:
-    print(e)
+client.admin.command('ping')
+
+st.success("DB CONNECTION DONE)")
