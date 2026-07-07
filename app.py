@@ -1,23 +1,39 @@
-
 import streamlit as st
 from pymongo import MongoClient
 
-st.title("Sample MongoDB")
+st.title("Find Your BMI")
 
-uri=st.secrets["MONGO_URI_ST"]
-
-# Create a new client and connect to the server
+# Connect to MongoDB
+uri = st.secrets["MONGO_URI_ST"]
 server = MongoClient(uri)
-server.admin.command('ping')
+server.admin.command("ping")
 
-db=server['name_tracker']
-collection=db['usernames']
+db = server["bmi_tracker"]
+collection = db["users"]
 
-st.success("DB CONNECTION DONE")
+# User input
+name = st.text_input("Name")
+height = st.number_input("Height (cm)", min_value=0)
+weight = st.number_input("Weight (kg)", min_value=0)
 
-name = st.text_input("user name", "filani")
+# Button
+if st.button("Calculate & Save"):
 
-collection.insert_one({"user_name": name})
+    if height > 0:
+        bmi = weight / ((height / 100) ** 2)
 
-if name:
-    st.write(f"the current user name is **{name}**")
+        st.write(f"### Your BMI is **{bmi:.1f}**")
+
+
+        # Save to MongoDB
+        collection.insert_one({
+            "name": name,
+            "height": height,
+            "weight": weight,
+            "bmi": round(bmi, 1)
+        })
+
+        st.success("Your information has been saved!")
+
+    else:
+        st.error("Height must be greater than 0.")
