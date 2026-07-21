@@ -219,4 +219,4 @@ __marimo__/
 data_for_test/
 .myvenv/
 .myvenv  
-#rona
+.env
