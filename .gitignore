@@ -218,4 +218,8 @@ __marimo__/
 .streamlit/secrets.toml
 data_for_test/
 .myvenv/
-.myvenv
+.myvenv  
+#rona
+myvenv
+/workspaces/test_1/.streamlit/secrets.toml
+.streamlit/secrets.toml
